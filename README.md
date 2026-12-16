@@ -69,4 +69,3 @@
 
 - 教程要点、任务安排和部分链接说明整理自 Datawhale [every-embodied](https://github.com/datawhalechina/every-embodied)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，有删改。
 - 实验使用该仓库的 HelloWorld 代码，以及 Pollen Robotics 的 MicroDuck 机器人模型和行走策略；它们遵循各自上游许可，本仓库不包含这些文件。
-- 环境搭建、实验脚本和笔记整理借助了 Claude Code。
