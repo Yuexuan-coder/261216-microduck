@@ -1,6 +1,6 @@
 # Task 1：认识小鸭子与篮球平衡
 
-> 草稿。「教程要点」整理自 [every-embodied](https://github.com/datawhalechina/every-embodied)（CC BY 4.0，有删改）；「我的理解」填完后再提交。
+> 「教程要点」整理自 [every-embodied](https://github.com/datawhalechina/every-embodied)（CC BY 4.0，有删改）。
 
 资料：[图文教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/01-MicroDuck篮球平衡强化学习/README.md) · [01 Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb) · [演示视频](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/01-MicroDuck篮球平衡强化学习/assets/basketball-balance.mp4)
 
@@ -112,6 +112,32 @@ MicroDuck 站在可自由滚动的篮球上（直径约 0.24 m，质量约 0.62 
 
 ## 我的理解
 
-- **用自己的话说明观测和动作**：
-- **看篮球平衡视频的观察**：
-- **还没弄懂的问题**：
+这节课讲的是：怎样用强化学习训练一个策略，让小鸭子站在会滚的篮球上不摔，还能按指令往前走。
+
+### 观测和动作
+
+策略每秒做 50 次同样的事：感受身体 → 神经网络计算 → 给出 14 个关节的目标位置 → 身体动了，再感受一次。
+
+- **观测是它感受到的**：身体怎么转、往哪边歪、关节的位置和速度、上一步动作，以及速度指令。
+- **动作是它做出的**：14 个关节各自要转到的位置。
+
+它看不见球，只能靠身体的晃动和 LSTM 的记忆推断球在往哪滚，有点像闭着眼站在平衡板上。
+
+我的实验也能说明观测的作用：同样是 0.15 m/s 的指令，站着时不动，走着时却能继续走。策略不是只听指令，还会看身体当时的状态。
+
+### PPO 是什么
+
+PPO（近端策略优化）是训练方法，核心是从试错中学习，但每次只改一小步。
+
+1. **试**：让许多仿真小鸭子同时行动，记录状态、动作和得分。
+2. **比**：Critic 估计预期得分，看实际结果比预期好还是差。
+3. **改**：好于预期的动作以后多做，差于预期的少做。
+4. **重复**：用改过的策略再去试。公开的篮球模型训练了约 7000 轮。
+
+每次只改一小步，是因为数据靠策略自己试出来。一旦改得太猛、突然不会站了，接下来收集到的全是摔倒的数据，就更难学回来。
+
+### 容易混的地方
+
+- Actor 是做动作的网络，PPO 是调整它的方法，两者不是一回事。
+- Critic 只在训练时用，可以看到球；部署时只留下 Actor。
+- 我在 Mac 上运行的是已经练好的策略，运行时没有在学习。
