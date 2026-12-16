@@ -71,9 +71,11 @@ PPO（Proximal Policy Optimization，近端策略优化）是用于更新 Actor 
 
 PPO 的常用形式是截断目标函数：
 
-$$L(\theta)=\mathbb{E}_t\left[\min\left(r_t A_t,\ \mathrm{clip}(r_t,\,1-\epsilon,\,1+\epsilon)\,A_t\right)\right]$$
+```math
+L(\theta)=\mathbb{E}_t\left[\min\left(r_t A_t,\ \mathrm{clip}(r_t,\ 1-\epsilon,\ 1+\epsilon) A_t\right)\right]
+```
 
-其中 $r_t$ 为新旧策略选择同一动作的概率之比，$A_t$ 为优势，$\epsilon$ 为截断范围，常取 0.2。截断限制了单次更新的幅度：训练数据由策略自身产生，若一次更新过大导致策略失效，后续采集的数据质量也会下降，训练难以恢复。
+其中 $r_t$ 为新旧策略选择同一动作的概率之比， $A_t$ 为优势， $\epsilon$ 为截断范围，常取 0.2。截断限制了单次更新的幅度：训练数据由策略自身产生，若一次更新过大导致策略失效，后续采集的数据质量也会下降，训练难以恢复。
 
 ### 3.3 奖励设计
 
