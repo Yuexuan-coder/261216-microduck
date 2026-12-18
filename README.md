@@ -16,8 +16,8 @@
 
 | # | 任务 | 截止（美东） | 截止（北京） | 资料 | 我的笔记 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 认识小鸭子与篮球平衡<br><sub>机器人模型、观测与动作、PPO</sub> | **12/16 周三 15:00** | 12/17 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/01-MicroDuck篮球平衡强化学习/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb) | [笔记](notes/task1.md) | 未提交 |
-| 2 | 浏览器物理扰动<br><sub>接触、外力交互、视频记录</sub> | **12/18 周五 15:00** | 12/19 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/02-mjswan-MicroDuck浏览器物理扰动/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/02_浏览器物理扰动_回放与接口.ipynb) |  | 未提交 |
+| 1 | 认识小鸭子与篮球平衡<br><sub>机器人模型、观测与动作、PPO</sub> | **12/16 周三 15:00** | 12/17 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/01-MicroDuck篮球平衡强化学习/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/01_篮球平衡_PPO_ONNX_BPU_MuJoCo.ipynb) | [笔记](notes/task1.md) | 已提交 |
+| 2 | 浏览器物理扰动<br><sub>接触、外力交互、视频记录</sub> | **12/18 周五 15:00** | 12/19 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/02-mjswan-MicroDuck浏览器物理扰动/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/02_浏览器物理扰动_回放与接口.ipynb) | [笔记](notes/task2.md) | 未提交 |
 | 3 | 高跷行走<br><sub>支撑形态、课程学习、动作平滑</sub> | **12/21 周一 15:00** | 12/22 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/03-MicroDuck高跷行走强化学习复现/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/03_高跷行走_课程与ONNX_BPU.ipynb) |  | 未提交 |
 | 4 | 摆动旋转<br><sub>任务奖励、运动节奏、策略推理</sub> | **12/23 周三 15:00** | 12/24 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/04-MicroDuck摆动旋转强化学习复现/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/04_摆动旋转_ONNX_BPU_MuJoCo.ipynb) |  | 未提交 |
 | 5 | 球平衡与 FastSAC<br><sub>训练流程、模型导出与评测</sub> | **12/26 周六 15:00** | 12/27 04:00 | [教程](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/01-任务资料/05-MotrixLab-MicroDuck球平衡与FastSAC/README.md) · [Notebook](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/05_球平衡_FastSAC_ONNX_BPU.ipynb) |  | 未提交 |
@@ -41,7 +41,7 @@
 | 内容 | 本机 | 说明 |
 | --- | --- | --- |
 | [00 HelloWorld](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/03-Notebook/00_MuJoCo策略控制_HelloWorld.ipynb) | 已跑通（2026-12-16） | 只用 CPU；环境在 `experiments/.venv`（Python 3.12），见[环境说明](https://github.com/datawhalechina/every-embodied/blob/main/16-专题组队学习/05-MicroDuck运动策略与任务开发专题/02-可运行代码/hello-world/README.md) |
-| 任务 2 浏览器扰动 | 可以 | 上游主要在 macOS Apple Silicon 和 Linux 上开发；也可以直接打开[在线演示](https://mjswan.com/s/DOGILsh) |
+| 任务 2 浏览器扰动 | 在线演示可用；本机做了推力实验 | 上游主要在 macOS Apple Silicon 和 Linux 上开发；也可以直接打开[在线演示](https://mjswan.com/s/DOGILsh) |
 | 任务 1、3–6 | 以阅读为主 | 训练和仿真闭环需要 GPU；Notebook 已保存运行输出，可在 GitHub 上直接看 |
 | 任务 7 | 以阅读为主 | 板端部分需要 RDK X5 开发板 |
 | 任务 8 | 以阅读为主 | 导航模型需要 GPU 推理环境 |
